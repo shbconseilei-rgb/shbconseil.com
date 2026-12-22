@@ -157,6 +157,13 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
 .hero h2 em{font-style:normal;color:var(--teal-ink)} .hero h2{margin-top:14px}
 .erp-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:28px} .erp-cta p{max-width:38em;font-size:1.05rem}
 .cform select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}.cform select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.hero.erp .wrap{grid-template-columns:.88fr 1.12fr;gap:40px} .hero.erp h1{font-size:clamp(1.95rem,3.5vw,2.7rem)}
+.film{margin:0;min-width:0} .film .cadre{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#04294B;box-shadow:0 22px 48px -20px rgba(0,0,0,.6)}
+.film video{width:100%;height:100%;display:block} .film figcaption{margin-top:12px;font-size:.92rem;opacity:.85}
+.film button{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(4,41,75,.12);cursor:pointer;display:grid;place-items:end center;padding-bottom:5%} .film button[hidden]{display:none}
+.film button span{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#073C6D;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:14px 24px;border-radius:999px} .film button svg{width:18px;height:18px;fill:var(--teal)}
+.film button:hover{background:rgba(4,41,75,.02)} .film button:focus-visible{outline-offset:-6px;border-radius:16px}
+@media (max-width:900px){.hero.erp .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero.erp .film{order:-1}.hero.erp{padding-block:28px 40px}}
 </style>
 <script type="application/ld+json">
 {
@@ -234,18 +241,11 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
       <a class="btn ghost" href="#sites">Θέλω ιστότοπο</a>
     </div>
   </div>
-  <aside class="diag" aria-label="Η διαδρομή μιας παραγγελίας">
-    <div class="head"><strong>Η διαδρομή μιας παραγγελίας</strong><small>Χονδρέμπορος · παράδειγμα</small></div>
-    <ul>
-      <li>Παραγγελία του πελάτη στην πύλη του <span class="pill oui">ΕΓΚΡΙΘΗΚΕ</span></li>
-      <li>Προετοιμασία της σωστής παρτίδας <span class="pill oui">ΕΤΟΙΜΗ</span></li>
-      <li>Παράδοση στον πελάτη <span class="pill oui">ΥΠΟΓΡΑΦΗΚΕ</span></li>
-      <li>Τιμολόγιο <span class="pill oui">ΕΚΔΟΘΗΚΕ</span></li>
-      <li>Επιταγή στην τράπεζα <span class="pill oui">ΕΙΣΠΡΑΧΘΗΚΕ</span></li>
-    </ul>
-    <div class="verdict"><b>Για τη διοίκηση</b>Τζίρος, περιθώριο, απαιτήσεις και απόθεμα ενημερώνονται χωρίς νέα καταχώριση.</div>
-    <p class="ex">Φανταστικό παράδειγμα, για να φανεί πώς λειτουργεί το λογισμικό.</p>
-  </aside>
+  <figure class="film">
+    <div class="cadre"><video id="film" preload="none" playsinline poster="/video/erp-fr.jpg" src="/video/erp-fr.mp4" aria-label="Δείτε το βίντεο"><track kind="subtitles" src="/video/erp-el.vtt" srclang="el" label="Ελληνικά" default></video>
+    <button type="button" id="film-play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>Δείτε το βίντεο</span></button></div>
+    <figcaption>Το λογισμικό σε 1 λεπτό και 15 δευτερόλεπτα, με παράδειγμα έναν χονδρέμπορο παραφαρμακευτικών. Στα γαλλικά, με ελληνικούς υπότιτλους.</figcaption>
+  </figure>
 </div></section>
 
 <section id="erp"><div class="wrap">
@@ -460,5 +460,6 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
 
 <script>(function(){var e=document.getElementById("src");if(!e)return;var p=new URLSearchParams(location.search),s=p.get("utm_source")||p.get("src")||"";if(!s&&document.referrer){try{s=new URL(document.referrer).hostname}catch(x){}}if(s)e.value=s;})();</script>
 <script>document.querySelectorAll("[data-projet]").forEach(function(a){a.addEventListener("click",function(){document.getElementById("projet").value=a.dataset.projet})});document.querySelectorAll("#sites a,#catalogue a,#formules a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("projet").value="Site internet"})});</script>
+<script>(function(){var v=document.getElementById("film"),b=document.getElementById("film-play");b.addEventListener("click",function(){b.hidden=true;v.controls=true;v.focus();v.play()})})();</script>
 </body>
 </html>

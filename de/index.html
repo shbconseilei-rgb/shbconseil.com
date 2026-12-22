@@ -156,6 +156,13 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
 .hero h2 em{font-style:normal;color:var(--teal-ink)} .hero h2{margin-top:14px}
 .erp-cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:28px} .erp-cta p{max-width:38em;font-size:1.05rem}
 .cform select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}.cform select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.hero.erp .wrap{grid-template-columns:.88fr 1.12fr;gap:40px} .hero.erp h1{font-size:clamp(1.95rem,3.5vw,2.7rem)}
+.film{margin:0;min-width:0} .film .cadre{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#04294B;box-shadow:0 22px 48px -20px rgba(0,0,0,.6)}
+.film video{width:100%;height:100%;display:block} .film figcaption{margin-top:12px;font-size:.92rem;opacity:.85}
+.film button{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(4,41,75,.12);cursor:pointer;display:grid;place-items:end center;padding-bottom:5%} .film button[hidden]{display:none}
+.film button span{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#073C6D;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:14px 24px;border-radius:999px} .film button svg{width:18px;height:18px;fill:var(--teal)}
+.film button:hover{background:rgba(4,41,75,.02)} .film button:focus-visible{outline-offset:-6px;border-radius:16px}
+@media (max-width:900px){.hero.erp .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.hero.erp .film{order:-1}.hero.erp{padding-block:28px 40px}}
 </style>
 <script type="application/ld+json">
 {
@@ -233,18 +240,11 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
       <a class="btn ghost" href="#sites">Ich suche eine Website</a>
     </div>
   </div>
-  <aside class="diag" aria-label="Der Weg einer Bestellung">
-    <div class="head"><strong>Der Weg einer Bestellung</strong><small>Großhändler · Beispiel</small></div>
-    <ul>
-      <li>Bestellung im Kundenportal <span class="pill oui">BESTÄTIGT</span></li>
-      <li>Richtige Charge kommissioniert <span class="pill oui">BEREIT</span></li>
-      <li>Lieferung an den Kunden <span class="pill oui">SIGNIERT</span></li>
-      <li>Rechnung <span class="pill oui">ERSTELLT</span></li>
-      <li>Scheck bei der Bank eingereicht <span class="pill oui">EINGELÖST</span></li>
-    </ul>
-    <div class="verdict"><b>Für die Geschäftsleitung</b>Umsatz, Marge, Forderungen und Bestand werden ohne erneute Eingabe aktualisiert.</div>
-    <p class="ex">Fiktives Beispiel zur Veranschaulichung der Software.</p>
-  </aside>
+  <figure class="film">
+    <div class="cadre"><video id="film" preload="none" playsinline poster="/video/erp-fr.jpg" src="/video/erp-fr.mp4" aria-label="Video ansehen"><track kind="subtitles" src="/video/erp-de.vtt" srclang="de" label="Deutsch" default></video>
+    <button type="button" id="film-play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>Video ansehen</span></button></div>
+    <figcaption>Die Software in 1 Min. 15 erklärt, am Beispiel eines Parapharmazie-Großhändlers. Auf Französisch, mit deutschen Untertiteln.</figcaption>
+  </figure>
 </div></section>
 
 <section id="erp"><div class="wrap">
@@ -459,5 +459,6 @@ details div{margin-top:10px;display:grid;gap:6px;max-width:60em}
 
 <script>(function(){var e=document.getElementById("src");if(!e)return;var p=new URLSearchParams(location.search),s=p.get("utm_source")||p.get("src")||"";if(!s&&document.referrer){try{s=new URL(document.referrer).hostname}catch(x){}}if(s)e.value=s;})();</script>
 <script>document.querySelectorAll("[data-projet]").forEach(function(a){a.addEventListener("click",function(){document.getElementById("projet").value=a.dataset.projet})});document.querySelectorAll("#sites a,#catalogue a,#formules a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("projet").value="Site internet"})});</script>
+<script>(function(){var v=document.getElementById("film"),b=document.getElementById("film-play");b.addEventListener("click",function(){b.hidden=true;v.controls=true;v.focus();v.play()})})();</script>
 </body>
 </html>
